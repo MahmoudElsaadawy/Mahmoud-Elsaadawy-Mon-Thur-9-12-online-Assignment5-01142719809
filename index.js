@@ -1,5 +1,5 @@
 import express from "express"
-import { myReadFile, myWriteFile, findUserIndex } from "./utils.js"
+import { myReadFile, myWriteFile, findUserIndex, getUserByName} from "./utils.js"
 
 const app = express()
 const PORT = 3000
@@ -77,7 +77,7 @@ app.delete("/user{/:id}", async(req, res)=> {
 app.get("/user/getByName", async(req, res)=> {
   const data = await myReadFile("./users.json")
   const name = req.query.name
-  const userIndex = findUserIndex(data, userID)
+  const userIndex = getUserByName(data, name)
 
   if (userIndex == -1){
     res.json({message: "User name not found."})
@@ -114,7 +114,7 @@ app.get("/user/filter", async(req, res)=> {
 //7
 app.get("/user/:id", async(req, res)=> {
   const data = await myReadFile("./users.json")
-  const userId = req.params.id
+  const userID = req.params.id
   const userIndex = findUserIndex(data, userID)
 
   if (userIndex == -1){

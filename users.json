@@ -1,6 +1,6 @@
 [
-  { "idCounter": 4 },
+  { "idCounter": 6 },
   { "id": 1, "name": "mahmoud", "email": "mahmoud@gmail.com", "age": 21 },
   { "id": 2, "name": "anas", "email": "anas@gmail.com", "age": 30 },
-  { "id": 3, "name": "aya", "email": "aya@gmail.com", "age": 50 }
+  { "id": 5, "name": "mostafa", "email": "mostafa@gmail.com", "age": 50 }
 ]
